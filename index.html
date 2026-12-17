@@ -28,7 +28,7 @@ async function sha(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function render(){var q=document.getElementById('q').value.trim().toLowerCase(),g={};
  docs.filter(function(d){return !q||(d.title+' '+d.project).toLowerCase().indexOf(q)>=0}).forEach(function(d){(g[d.project||'기타']=g[d.project||'기타']||[]).push(d)});
- document.getElementById('items').innerHTML=Object.keys(g).sort().map(function(p){return '<h2>'+esc(p)+'</h2>'+g[p].map(function(d){return '<a class="doc" href="'+encodeURI(d.slug)+'/"><span>'+esc(d.title)+(d.share?'<span class="share">공유</span>':'')+'</span><span class="meta">'+esc(d.date)+'</span></a>'}).join('')}).join('')||'<p class="meta">문서가 없습니다</p>'}
+ document.getElementById('items').innerHTML=Object.keys(g).sort().map(function(p){return '<h2>'+esc(p)+'</h2>'+g[p].map(function(d){return '<a class="doc" href="'+encodeURI(d.slug)+'/"><span>'+esc(d.title)+'</span><span class="meta">'+esc(d.date)+'</span></a>'}).join('')}).join('')||'<p class="meta">문서가 없습니다</p>'}
 async function show(){document.getElementById('gate').hidden=true;document.getElementById('list').hidden=false;document.getElementById('lock').hidden=false;
  try{docs=(await (await fetch('list.json',{cache:'no-store'})).json()).docs||[]}catch(e){docs=[]}
  docs.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});render()}
