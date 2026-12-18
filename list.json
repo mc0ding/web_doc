@@ -1,6 +1,13 @@
 {
  "docs": [
   {
+   "slug": "humskn6e",
+   "title": "본당 LED · Resolume 세팅 점검 (12-18)",
+   "project": "lovemore_multi",
+   "date": "2026-12-18",
+   "share": true
+  },
+  {
    "slug": "nwqira7h",
    "title": "악보 검수 — 다 맞추지 못한 곡 6곡 비교",
    "project": "akbo",
@@ -11,13 +18,6 @@
    "slug": "ctshiihv",
    "title": "오늘, AI — 1권 기획",
    "project": "brunch_levi",
-   "date": "2026-12-17",
-   "share": true
-  },
-  {
-   "slug": "humskn6e",
-   "title": "본당 LED · Resolume 세팅 점검",
-   "project": "lovemore_multi",
    "date": "2026-12-17",
    "share": true
   },

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>본당 LED · Resolume 세팅 점검</title>
+<title>본당 LED · Resolume 세팅 점검 (12-18)</title>
 <link rel="canonical" href="https://mc0ding.github.io/web_doc/humskn6e/">
 <meta name="web-doc-project" content="lovemore_multi">
-<meta name="web-doc-date" content="2026-12-17">
+<meta name="web-doc-date" content="2026-12-18">
 <meta name="web-doc-share" content="on">
 <meta name="robots" content="noindex">
 <style>
@@ -23,140 +23,91 @@ h3{font-size:18px;margin:22px 0 6px}.k{color:var(--cy);font-weight:700}
 ol li,ul li{margin:3px 0}code{background:#1c2145;padding:1px 6px;border-radius:5px;font-size:14px}
 .ratio{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}.ratio div{background:#2b3570;border:1px solid var(--cy);color:var(--fg);font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center}
 .note{color:var(--dim);font-size:14px}
+ol.leg{list-style:none;padding:0;margin:8px 0}ol.leg li{display:flex;gap:10px;margin:8px 0}ol.leg b.n{flex:0 0 26px;height:26px;border-radius:50%;background:#eb2850;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;margin-top:2px}
+.map{display:flex;gap:4px;margin:10px 0;font-size:13px;text-align:center}.map div{padding:10px 4px;border:1px solid var(--cy);border-radius:6px;background:#2b3570}
 </style></head><body>
 <!-- 공유 머리줄: web-doc-share 가 off 면 이 블록을 지운다 -->
 <style>.wd-bar{position:sticky;top:0;z-index:50;display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:8px clamp(10px,3vw,20px);background:rgba(11,13,30,.86);backdrop-filter:blur(6px);border-bottom:1px solid rgba(154,218,255,.18)}.wd-bar button{font:600 14px -apple-system,"Apple SD Gothic Neo",sans-serif;color:#0b0d1e;background:#9adaff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer}.wd-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:8px 14px;border-radius:8px;font:14px sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}.wd-toast.on{opacity:1}</style>
 <div class="wd-bar"><button type="button" id="wd-share">공유</button></div><div class="wd-toast" id="wd-toast">주소를 복사했습니다</div>
 <script>(function(){if(!/github\.io$/.test(location.hostname)){var x=document.querySelector('.wd-bar');if(x)x.style.display='none';return}var b=document.getElementById('wd-share'),t=document.getElementById('wd-toast');var c=document.querySelector('link[rel=canonical]');var u=c?c.href:location.href;function done(){t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1600)}b.onclick=function(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,fb)}else fb();function fb(){var a=document.createElement('textarea');a.value=u;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}}})();</script>
 <main>
-
 <h1>본당 LED · Resolume 세팅 점검</h1>
-<p class="sub">2026-12-17 오후 5시 35분 기준 · 맥 스튜디오(M5 Max) · Resolume Arena 7.29.0</p>
-<p class="note">원격으로 읽기만 했습니다(화면 조작 없음). 업체가 세팅을 마치기 전 상태라 바뀔 수 있습니다. 「추정」이라 적은 것은 확인하지 못한 내용입니다.</p>
+<p class="sub">2026-12-18 오전 7시 59분 화면 기준 · 맥 스튜디오 · Resolume Arena 7.29.0</p>
+<p class="note">원격으로 읽기만 했습니다(화면 조작 없음). 업체가 12-17 밤~12-18 새벽에 다시 세팅한 뒤의 상태입니다. 그림의 노란 동그라미·네모 번호가 아래 설명 번호입니다. 「추정」이라 적은 것은 확인하지 못한 내용입니다.</p>
 
-<h2>한눈에</h2>
+<h2>한눈에 — 어제(12-17)와 달라진 것</h2>
 <table>
-<tr><th>#</th><th>항목</th><th>지금</th><th>구분</th></tr>
-<tr><td>1</td><td>영상 파일 위치</td><td>대부분 업체 노트북 경로 → 이 맥에서 「파일 없음」</td><td><span class="tag t-fix">고칠 것</span></td></tr>
-<tr><td>2</td><td>영상 형식(Alley → DXV)</td><td>배경 영상이 ProRes 422 LT, DXV 변환 기록 없음</td><td><span class="tag t-fix">고칠 것</span></td></tr>
-<tr><td>3</td><td>영상 비율</td><td>3:1 영상을 약 4.1:1 화면에 「늘이기」</td><td><span class="tag t-fix">고칠 것</span></td></tr>
-<tr><td>4</td><td>LED로 나가는 주사율</td><td>3840×2160 <b>30Hz</b></td><td><span class="tag t-ask">업체에 물을 것</span></td></tr>
-<tr><td>5</td><td>장면 전환 시간</td><td>모든 레이어 0초(컷)</td><td><span class="tag t-fix">고칠 것</span></td></tr>
-<tr><td>6</td><td>화면별로 보내는 방식</td><td>레이어를 화면별로 보내는 방식으로 보임(추정)</td><td><span class="tag t-ask">업체에 물을 것</span></td></tr>
-<tr><td>7</td><td>이름·BPM 정리</td><td>같은 이름 레이어, BPM 169</td><td><span class="tag t-low">정리</span></td></tr>
-<tr><td>+</td><td>컴포지션 크기</td><td>이름은 7192×1400, 실제는 5568×1344</td><td><span class="tag t-ask">업체에 물을 것</span></td></tr>
+<tr><th>항목</th><th>12-17 17:35</th><th>12-18 07:59</th></tr>
+<tr><td>컴포지션 크기</td><td>5568×1344</td><td><b>6720×1344</b></td></tr>
+<tr><td>LED로 가는 출력</td><td>NOVA HDMI2.0 하나</td><td><b>NOVA 둘</b>: HDMI2.0 3840×2160 30Hz + HDMI1.4 2560×1080 60Hz</td></tr>
+<tr><td>레이어</td><td>10개(Full screen ×3, Camera ×2 …)</td><td><b>9개</b>: 1.all~4.all, main FULL, LR~LR4</td></tr>
+<tr><td>화면별로 보내는 방식</td><td>레이어에 ScreenLayerTransform</td><td>사라짐 → 출력 설정에서 나누는 것으로 보임(추정)</td></tr>
+<tr><td>컬럼 이름</td><td>Welcome·Bridge·Song… 예배 순서</td><td>10개 모두 「Column #」</td></tr>
+<tr><td>영상 파일</td><td>4개 「파일 없음」</td><td>커튼 배경 하나만 씀, 파일 있음</td></tr>
+<tr><td>영상 비율</td><td>3:1 영상을 늘여 채움</td><td>3:1 그대로(4032×1344, 102%)</td></tr>
+<tr><td>BPM</td><td>169</td><td>120</td></tr>
 </table>
+<p class="note">새로 저장된 컴포지션(12-17 23:09~23:10, 모두 6720×1344): <code>for Sunday</code> · <code>for Wed</code> · <code>for Sun</code> · <code>Special</code> · <code>expectation</code> · <code>original_261217</code> · <code>261217Resolune</code>와 각각의 「복사본」. 기록상 마지막으로 연 파일은 01:40의 <code>Resolume composition_for Sunday.avc</code>입니다.</p>
 
-<h2>지금 세팅된 상태</h2>
-<figure><img src="img/grid.jpg" alt="Arena 클립 표"><figcaption>클립 표. 컬럼이 예배 순서(Welcome · Bridge · Song_1_1~5_2 · Offering · Endding)로 이름만 붙어 있고 안은 대부분 비어 있음. 위 제목줄에 실제 크기 <b>5568 x 1344</b>.</figcaption></figure>
-<ul>
-<li><span class="k">출력 선</span>: 작업 모니터(1920×1080) + <b>NOVA HDMI2.0</b>(3840×2160, LED 프로세서 입력).</li>
-<li><span class="k">레이어 10개</span>: Full screen ×3, Camera ×2, C_Main, LR_SIde, Set, 이름 없는 2개.</li>
-<li><span class="k">파일</span>: 데스크탑 <code>Church_LED_P2.5 (7192 x 1400)_taegyu.avc</code>, 마지막 저장 12-15 20:50. 오늘(14:00~14:29, 16:12) 출력 설정 창을 여러 번 열고 닫은 기록이 있음. 저장 여부는 모름.</li>
-</ul>
-<figure><img src="img/nova.jpg" alt="LED로 나가는 화면"><figcaption>지금 LED 쪽(NOVA)으로 나가는 화면. Resolume 테스트 화면이고, 중간에 끊긴 선이 보여 화면 조각(슬라이스)을 나눠 배치한 상태로 보임(추정).</figcaption></figure>
-
-<h3><span class="tag t-ok">잘 맞는 것</span></h3>
-<ul>
-<li><b>컬럼 = 예배 순서</b>: 순서마다 컬럼 하나, 버튼 하나로 다음 순서로 넘어가는 구조. 교회에서 흔히 쓰는 방식과 같음.</li>
-<li><b>중앙·양옆 나누기</b>: C_Main(중앙)과 LR_SIde(양옆)로 갈라 둔 것이 분할 LED와 맞음.</li>
-<li><b>픽셀 수</b>: 5568×1344 = 약 748만으로, 4K 출력 한 줄(약 829만) 안에 들어감.</li>
-</ul>
-
-<h2>1. 영상 파일 위치 <span class="tag t-fix">고칠 것</span></h2>
+<h2>0. 전체 화면</h2>
 <div class="card">
-<p><span class="k">무슨 기능</span> — Resolume은 컴포지션 안에 영상을 담지 않고 <b>파일 경로만</b> 기억합니다. 경로에 파일이 없으면 클립에 빨간 <b>Relocate</b> 칸이 뜹니다.</p>
-<p><span class="k">지금</span> — 대기화면_센터 · 대기화면_사이드 · C_SIght · 찬양 영상(왕 되신 주께)이 업체 노트북 경로(<code>/Users/ulift/…</code>)를 가리켜 이 맥에서 없음으로 나옵니다. 있는 파일 둘(무대 틀 PNG, Curtains 배경)도 <code>다운로드</code> 폴더에 있습니다.</p>
-<figure><img src="img/grid.jpg" alt=""><figcaption>Set 레이어 첫 칸의 빨간 「Relocate」가 파일 없음 표시.</figcaption></figure>
-<p><span class="k">어떻게</span></p>
-<ol>
-<li>업체에서 원본 파일(대기화면 PNG 2장, C_SIght, 무대 틀)을 받습니다.</li>
-<li>스튜디오에 예배 영상 전용 폴더를 하나 정하고(예: <code>LED_미디어/배경</code>, <code>LED_미디어/대기화면</code>) 거기에 모읍니다. 다운로드 폴더는 지워지기 쉬워 쓰지 않습니다.</li>
-<li>Arena에서 빨간 클립의 <b>Relocate</b>를 눌러 새 자리의 파일을 고릅니다.</li>
-<li>컴포지션을 저장합니다.</li>
-</ol>
+<figure><img src="img/s_all.jpg" alt="Arena 전체 화면"><figcaption>맥 스튜디오 주 모니터(1920×1080) 07:59</figcaption></figure>
+<ol class="leg"><li><b class="n">A</b><div>클립 그리드 — 레이어(가로줄)·컬럼(세로줄)에 영상을 놓고 눌러서 내보내는 곳</div></li><li><b class="n">B</b><div>재생 버튼·BPM과 모니터 — 지금 LED로 나가는 그림과 미리보기</div></li><li><b class="n">C</b><div>Composition 패널 — 컴포지션 전체에 걸리는 값</div></li><li><b class="n">D</b><div>Clip 패널 — 지금 고른 영상 하나의 값</div></li><li><b class="n">E</b><div>오른쪽 탭 — 파일·컴포지션·효과·소스 목록</div></li></ol>
 </div>
 
-<h2>2. 영상 형식 — Alley로 DXV 변환 <span class="tag t-fix">고칠 것</span></h2>
+<h2>A. 클립 그리드</h2>
 <div class="card">
-<p><span class="k">무슨 기능</span> — <b>Alley</b>는 Resolume에 딸린 변환 프로그램이고, <b>DXV</b>는 Resolume 전용 영상 형식(.mov)입니다. 영상을 CPU가 아닌 <b>그래픽 칩에서 풀어</b> 큰 화면·여러 레이어도 가볍게 돌립니다(공식 문서: 「가장 빠른 코덱」). 업체 안내 「Alley로 mov 변환해서 쓰라」가 이것입니다.</p>
-<p><span class="k">지금</span> — 배경 영상 SS_Curtains가 <b>ProRes 422 LT</b>(3840×1280, 29.97fps)입니다. Alley는 14:15에 한 번 켜졌지만 변환한 기록은 없습니다.</p>
-<p><span class="k">어떻게</span> (공식 Alley 안내)</p>
-<ol>
-<li>Alley를 열고 영상 파일을 끌어 넣습니다.</li>
-<li><b>DXV Format = Normal Quality, No Alpha</b>(공식 권장 기본값). 배경에 그라데이션 띠가 보일 때만 High Quality(파일이 약 두 배).</li>
-<li><b>Size</b>와 <b>Scaling</b>을 고릅니다 → 3번 항목(비율) 참고.</li>
-<li>Convert. 결과 .mov를 1번의 전용 폴더에 두고 Arena에 넣습니다.</li>
-</ol>
-<p class="note">DXV는 8비트 형식입니다. 예배 배경 영상에는 문제되지 않는다는 것이 공식 설명입니다.</p>
+<figure><img src="img/s_grid.jpg" alt="클립 그리드"><figcaption>레이어 9개 × 컬럼 10개</figcaption></figure>
+<ol class="leg"><li><b class="n">1</b><div><b>창 제목</b> — 컴포지션 <code>261217Resolune</code>, 크기 <b>6720×1344</b>, 8bpc(색 8비트). 여러 파일이 안쪽 이름이 같아 제목은 이렇게 보이고, 실제 연 파일은 <code>for Sunday</code>로 보입니다(추정).</div></li><li><b class="n">2</b><div><b>레이어 9개</b> — 아래부터 1.all · 2.all · 3.all · 4.all · main FULL · LR4 · LR3 · LR2 · LR. 위 레이어가 아래 레이어를 덮습니다. <code>*.all</code>과 <code>main FULL</code>은 6720×1344 전체 크기, <code>LR</code> 넷은 <b>1920×1344</b>로 따로 잡혀 있습니다. 9개 모두 섞는 방식(Blend)이 <b>Add</b>(밝기 더하기)입니다.</div></li><li><b class="n">3</b><div><b>✕ · B · S</b> — ✕ 레이어 비우기, B 잠시 끄기(Bypass), S 그 레이어만 보기(Solo). 지금 모두 꺼져 있습니다.</div></li><li><b class="n">4</b><div><b>컬럼 10개</b> — 머리의 ▶를 누르면 그 세로줄 영상이 한꺼번에 나갑니다. 이름은 모두 「Column #」로, 어제의 예배 순서 이름은 없어졌습니다. 9·10번은 머리 모양이 ■로 다릅니다(빈 컬럼, 추정).</div></li><li><b class="n">5</b><div><b>계단 배치</b> — 3.all→3번, 4.all→4번, LR4→5번, LR3→6번, LR2→7번, LR→8번 컬럼에 같은 커튼 영상이 하나씩 놓여 있습니다. main FULL은 비어 있습니다. 시험용 배치로 보입니다(추정).</div></li><li><b class="n">6</b><div><b>지금 나가는 컬럼(2번)</b> — 2.all의 커튼 영상(Connected &amp; previewing)과 1.all의 Solid Color(Connected)가 켜져 있습니다.</div></li><li><b class="n">7</b><div><b>레이어별 지금 클립</b> — 2.all은 커튼 영상 재생 중, 1.all은 Solid Color.</div></li><li><b class="n">8</b><div><b>덱(Deck)</b> — 컴포지션 안의 그리드 묶음. <code>SS_Curtains_look-001_4K-ProRes-Wide</code> 하나에 빈 덱 둘. 덱을 나눠 예배별 세트를 바꿔 끼울 수 있습니다.</div></li></ol>
 </div>
 
-<h2>3. 영상 비율 <span class="tag t-fix">고칠 것</span></h2>
+<h2>B. 재생 버튼 · 모니터</h2>
 <div class="card">
-<p><span class="k">무슨 기능</span> — 클립의 크기 맞춤 방식입니다. <b>Fit</b> = 비율 지키고 빈 곳은 검게 / <b>Fill</b> = 비율 지키고 넘치는 곳은 잘라 채움 / <b>Stretch</b> = 비율 무시하고 늘림.</p>
-<p><span class="k">지금</span> — 배경 영상은 3840×1280(3:1)인데 화면은 5568×1344(약 4.1:1)이고, <b>Stretch</b>로 되어 있어 가로로 약 1.4배 퍼져 보입니다. 원은 납작한 타원이 됩니다.</p>
-<div class="ratio"><div style="width:180px;height:60px">영상 3:1</div><div style="width:248px;height:60px">화면 4.1:1</div></div>
-<p><span class="k">어떻게</span></p>
-<ul>
-<li><b>Fill로 바꾸기</b>(가장 간단): 위아래가 조금 잘리고 비율은 맞습니다. Sunday Screens 같은 와이드 배경은 대부분 이 방식으로 씁니다.</li>
-<li><b>Alley에서 미리 맞추기</b>: Size = 컴포지션 크기, Scaling = Fill로 변환하면 Arena에서 따로 맞출 일이 없습니다.</li>
-<li>배경을 새로 살 때는 화면 비율(약 4:1)에 가까운 와이드 판을 고릅니다.</li>
-</ul>
+<figure><img src="img/s_monitor.jpg" alt="모니터"><figcaption>Screen Monitor와 Preview Monitor 둘</figcaption></figure>
+<ol class="leg"><li><b class="n">1</b><div><b>전체 재생·일시정지·정지</b> — 지금 재생 중.</div></li><li><b class="n">2</b><div><b>BPM 120</b> — 박자에 맞춰 움직이는 효과용 값(어제 169).</div></li><li><b class="n">3</b><div><b>Screen Monitor</b> — 「Screen 1 - main - 3840x2160」. 출력 화면 이름이 <code>main</code>이고 크기 3840×2160입니다. 커튼 영상 「JESUS」 중 가운데 <b>ESU</b>만 보여, main은 컴포지션 가운데를 떠 간다고 봅니다(추정).</div></li><li><b class="n">4</b><div><b>Preview Monitor</b> — 클립 4032×1344 미리보기. 양옆 검은 부분은 6720 폭 중 영상이 덮지 않는 자리입니다. 영상 폭이 컴포지션의 약 61%(4032×102% ÷ 6720)라 그림과 맞습니다.</div></li><li><b class="n">5</b><div><b>두 번째 Preview</b> — 같은 클립. 체크무늬는 투명(비어 있음)을 뜻합니다.</div></li></ol>
 </div>
 
-<h2>4. LED로 나가는 주사율 30Hz <span class="tag t-ask">업체에 물을 것</span></h2>
+<h2>C. Composition 패널</h2>
 <div class="card">
-<p><span class="k">무슨 기능</span> — 맥이 LED 프로세서로 보내는 신호가 1초에 몇 장인지입니다. 30Hz면 움직이는 배경이 60Hz보다 덜 부드럽습니다.</p>
-<p><span class="k">지금</span> — 맥이 NOVA 입력을 <b>3840×2160 30Hz</b>로 잡고 있습니다. 배경 영상은 29.97fps라 지금 영상과는 맞습니다.</p>
-<p><span class="k">업체에 물을 것</span></p>
-<ul>
-<li>프로세서 기종과 이 입력이 4K 60Hz를 받는지 물어봅니다. NovaStar 일부 기종은 입력이 「3840×2160 30Hz까지」입니다(VX1000 공식 사양). 그런 기종이면 30Hz가 정상입니다.</li>
-<li>60Hz를 받는 기종이면 HDMI 2.0 케이블, 맥 「디스플레이 설정 → NOVA → 주사율」을 확인합니다.</li>
-<li>LED 화면이 실제로 쓰는 영역만 보내면 해상도를 4K보다 낮출 수 있고, 그만큼 60Hz가 쉬워집니다.</li>
-</ul>
+<figure><img src="img/s_comp.jpg" alt="Composition 패널" style="max-width:420px"><figcaption>컴포지션 전체 값</figcaption></figure>
+<ol class="leg"><li><b class="n">1</b><div><b>이름·크기</b> — 261217Resolune, 6720×1344, 8bpc.</div></li><li><b class="n">2</b><div><b>Master 100% · Speed 1.79</b> — Master는 전체 밝기(불투명도), Speed는 컴포지션 전체 재생 속도입니다. 1.79라 모든 영상이 원래보다 빨리 돌 것으로 봅니다(클립 속도와 곱해지는지는 확인 안 함). 시험하느라 올려 둔 값인지 업체에 물을 것.</div></li><li><b class="n">3</b><div><b>Video Opacity 100%</b> — 전체 영상 불투명도.</div></li><li><b class="n">4</b><div><b>CrossFader</b> — A/B 두 묶음 레이어를 손잡이로 섞는 기능. 섞기 Alpha · 동작 Cut · 곡선 Linear.</div></li><li><b class="n">5</b><div><b>Transform</b> — 컴포지션 전체 위치 0·0, 크기 100%, 회전 0°. 손대지 않은 값입니다.</div></li></ol>
 </div>
 
-<h2>5. 장면 전환 시간 <span class="tag t-fix">고칠 것</span></h2>
+<h2>D. Clip 패널 (커튼 영상)</h2>
 <div class="card">
-<p><span class="k">무슨 기능</span> — 레이어마다 <b>Transition</b>(전환)이 있어, 새 클립이 들어올 때 앞 클립과 섞이는 시간을 정합니다. 0~10초까지 정할 수 있고 기본은 Alpha(겹쳐 사라지기)입니다.</p>
-<p><span class="k">지금</span> — 10개 레이어 모두 <b>0초</b>라 컬럼을 누르면 화면이 뚝 바뀝니다.</p>
-<figure><img src="img/layer.jpg" alt="레이어 설정" style="max-width:372px"><figcaption>C_Main 레이어 패널 → Transition → Duration 0 s</figcaption></figure>
-<p><span class="k">어떻게</span></p>
-<ol>
-<li>레이어 이름을 눌러 아래 Layer 패널을 엽니다.</li>
-<li><b>Transition → Duration</b>을 배경 레이어는 1~2초 정도로 올립니다.</li>
-<li>설교 영상·카메라처럼 바로 바뀌어야 하는 레이어는 0초로 둡니다.</li>
-</ol>
+<figure><img src="img/s_clip.jpg" alt="Clip 패널" style="max-width:420px"><figcaption>SS_Curtains_001g_Wide</figcaption></figure>
+<ol class="leg"><li><b class="n">1</b><div><b>클립 이름</b> — SS_Curtains_001g_Wide.</div></li><li><b class="n">2</b><div><b>Transport</b> — 타임라인 방식, 재생 중(10.14초 지점).</div></li><li><b class="n">3</b><div><b>Speed 2.37 · Duration 42.309s</b> — 원본 42.3초짜리를 2.37배로 돌립니다. 위 Composition Speed 1.79와 함께 꽤 빠르게 잡혀 있습니다.</div></li><li><b class="n">4</b><div><b>파일 정보</b> — <code>SS_Curtains_001g_Wide.mov</code>, <b>ProRes 422 LT</b>, 3840×1280, 29.97fps. DXV가 아니라 Alley 변환 대상입니다. 파일은 <code>다운로드</code> 폴더에 있습니다.</div></li><li><b class="n">5</b><div><b>Width 4032 · Height 1344</b> — 3840×1280 원본을 높이 1344에 맞춰 3:1 비율 그대로 키웠습니다(어제는 늘이기).</div></li><li><b class="n">6</b><div><b>Blend Mode: Layer Determined</b> — 레이어의 섞기 방식을 따릅니다. 레이어가 모두 Add라, 영상끼리 겹치면 밝기가 더해집니다.</div></li><li><b class="n">7</b><div><b>Scale 102% · Scale W 102%</b> — 4032×1344를 2% 더 키워 위아래가 살짝 잘립니다.</div></li></ol>
 </div>
 
-<h2>6. 화면별로 보내는 방식 <span class="tag t-ask">업체에 물을 것</span></h2>
+<h2>E. 오른쪽 탭</h2>
 <div class="card">
-<p><span class="k">무슨 기능</span> — 중앙·양옆에 서로 다른 그림을 보내는 길은 둘입니다.</p>
+<figure><img src="img/s_side.jpg" alt="오른쪽 탭" style="max-width:400px"><figcaption>Sources 탭이 열려 있음</figcaption></figure>
+<ol class="leg"><li><b class="n">1</b><div><b>Slices</b> — 이름으로 보아 출력 조각(슬라이스) 관련 탭입니다. 열어 보지 않았습니다.</div></li><li><b class="n">2</b><div><b>Compositions</b> — 저장된 컴포지션 목록. 새로 생긴 for Sunday·for Wed 등이 여기서 열립니다.</div></li><li><b class="n">3</b><div><b>Sources</b> — 지금 열린 탭. 영상 파일 없이 만드는 그림(글자 애니메이션, 단색, <b>Test Card</b> 등). Test Card는 LED 조각 위치를 맞출 때 씁니다.</div></li></ol>
+</div>
+
+<h2>F. LED로 실제 나가는 그림 (NOVA 두 입력)</h2>
+<div class="card">
+<h3>NOVA HDMI2.0 — 3840×2160 · 30Hz</h3>
+<figure><img src="img/s_nova_main.jpg" alt="NOVA HDMI2.0 출력"><figcaption>맥이 이 출력으로 보내는 그림 그대로</figcaption></figure>
+<ol class="leg"><li><b class="n">1</b><div>「JESUS」 중 가운데 <b>ESU</b>. 중앙 LED로 보입니다(추정).</div></li><li><b class="n">2</b><div>출력 전체 3840×2160. 주사율이 <b>30Hz</b>라 움직임이 60Hz 쪽보다 덜 부드러울 수 있습니다. 어제와 같습니다.</div></li></ol>
+<h3>NOVA HDMI1.4 — 2560×1080 · 60Hz (새로 붙음)</h3>
+<figure><img src="img/s_nova_side.jpg" alt="NOVA HDMI1.4 출력"><figcaption>가운데에 이음매</figcaption></figure>
+<ol class="leg"><li><b class="n">1</b><div>왼쪽 절반(1280×1080)에 「J」.</div></li><li><b class="n">2</b><div>오른쪽 절반(1280×1080)에 「S」.</div></li><li><b class="n">3</b><div>x=1280 자리에 이음매. 한 출력을 반으로 나눠 왼쪽·오른쪽 LED 둘에 보내는 것으로 보입니다(추정).</div></li></ol>
+<p><span class="k">정리(추정)</span> — 컴포지션을 왼쪽·가운데·오른쪽으로 나눠 아래처럼 보냅니다. 정확한 좌표는 출력 설정 파일을 읽어야 확인됩니다.</p>
+<div class="map"><div style="flex:1">왼쪽 LED<br>「J」<br>HDMI1.4 왼쪽 절반</div><div style="flex:2.2">중앙 LED<br>「ESU」<br>HDMI2.0 3840×2160</div><div style="flex:1">오른쪽 LED<br>「S」<br>HDMI1.4 오른쪽 절반</div></div>
+</div>
+
+<h2>그대로인 것 · 물어볼 것</h2>
 <table>
-<tr><th></th><th>레이어 보내기(레이어 라우팅)</th><th>Slice Transform 효과</th></tr>
-<tr><td>방법</td><td>출력 설정에서 슬라이스마다 「이 레이어만 받기」</td><td>클립·레이어에 효과를 붙여 「이 슬라이스 자리에 맞춰 넣기」</td></tr>
-<tr><td>블렌드·전체 효과</td><td>안 먹음(공식 문서)</td><td>먹음</td></tr>
-<tr><td>공식 권장</td><td>「절대 섞지 않을 화면」에만</td><td>위치 잡기는 이것</td></tr>
+<tr><th>항목</th><th>지금</th><th>구분</th></tr>
+<tr><td>영상 형식</td><td>ProRes 422 LT, Alley(DXV) 변환 기록 없음</td><td><span class="tag t-fix">고칠 것</span></td></tr>
+<tr><td>영상 파일 자리</td><td><code>다운로드</code> 폴더</td><td><span class="tag t-fix">고칠 것</span></td></tr>
+<tr><td>장면 전환 시간</td><td>LR 넷만 0.05초, 나머지 0초(컷)</td><td><span class="tag t-fix">고칠 것</span></td></tr>
+<tr><td>두 출력 주사율</td><td>HDMI2.0 30Hz · HDMI1.4 60Hz로 서로 다름</td><td><span class="tag t-ask">업체에 물을 것</span></td></tr>
+<tr><td>재생 속도</td><td>컴포지션 1.79 · 클립 2.37</td><td><span class="tag t-ask">업체에 물을 것</span></td></tr>
+<tr><td>재시동 직후 경고</td><td>00:20·00:32 「Display not found」(출력 화면을 못 찾음). 그 뒤 01:40에 다시 열어 지금은 두 출력 다 나감</td><td><span class="tag t-ask">업체에 물을 것</span></td></tr>
+<tr><td>컬럼 이름</td><td>모두 「Column #」</td><td><span class="tag t-low">정리</span></td></tr>
 </table>
-<p><span class="k">지금</span> — C_Main · LR_SIde · Camera 레이어에 <code>ScreenLayerTransform</code>이 붙어 있어, 레이어 보내기 방식으로 보입니다(추정, 출력 설정 파일을 못 읽어 확인 안 됨). C_Main은 레이어 폭도 3800으로 따로 잡혀 있습니다.</p>
-<p><span class="k">어떻게</span> — 중앙 영상과 양옆 배경이 서로 겹치거나 페이드될 일이 없으면 지금 방식도 됩니다. 페이드·전체 밝기 같은 효과가 양쪽에 같이 먹어야 하면 Slice Transform으로 바꾸는 것을 업체와 상의합니다.</p>
-</div>
-
-<h2>7. 이름 · BPM 정리 <span class="tag t-low">정리</span></h2>
-<div class="card">
-<ul>
-<li><b>레이어 이름</b>: 「Full screen」 3개, 「Camera」 2개, 「Layer #」 2개라 운영자가 헷갈립니다. 쓰임대로(배경_전체, 중앙_영상, 양옆_배경, 카메라, 대기화면 …) 바꾸면 됩니다. 레이어 이름을 두 번 눌러 고칩니다.</li>
-<li><b>BPM 169</b>: 음악 박자에 맞춰 움직이는 효과용 값입니다. 클립 시작은 박자 맞춤이 꺼져 있어(Beat Snap = None) 지금은 영향이 없습니다.</li>
-<li><b>컬럼</b>: 「Column #」 둘과 「Endding」(철자) 정리.</li>
-</ul>
-</div>
-
-<h2>+ 컴포지션 크기 <span class="tag t-ask">업체에 물을 것</span></h2>
-<div class="card">
-<figure><img src="img/monitor.jpg" alt="컴포지션 모니터"><figcaption>Composition - 5568x1344</figcaption></figure>
-<p>파일 이름은 「7192 x 1400」인데 실제 컴포지션은 <b>5568×1344</b>입니다. 같은 폴더에 「7192×1400」「7472×1200」 판 컴포지션도 남아 있고, 무대 틀 그림은 7192×1400입니다. 어느 크기가 최종인지, 7192×1400 틀 그림을 5568×1344에 맞춰 쓰는 게 맞는지 업체에 확인합니다.</p>
-<p class="note">영상 제작 기준(배경을 어떤 크기로 만들지)이 이 숫자에 달려 있어서 가장 먼저 정해야 합니다.</p>
-</div>
 
 <h2>남은 확인</h2>
 <div class="card">
@@ -166,7 +117,6 @@ ol li,ul li{margin:3px 0}code{background:#1c2145;padding:1px 6px;border-radius:5
 <li>+ → ⌘⇧G → <code>/usr/libexec/sshd-keygen-wrapper</code> → 열기</li>
 <li>스위치 켜기</li>
 </ol>
-<p>그 뒤 출력 설정과 컴포지션 파일을 그대로 꺼내 실제 LED 크기와 하나씩 대조합니다.</p>
 </div>
 
 </main></body></html>
