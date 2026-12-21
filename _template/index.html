@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제목</title>
+<link rel="canonical" href="https://mc0ding.github.io/web_doc/SLUG/">
+<meta name="web-doc-project" content="프로젝트">
+<meta name="web-doc-date" content="YYYY-MM-DD">
+<meta name="web-doc-share" content="off">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#0b0d1e;--card:#12152b;--fg:#e9ecff;--dim:#9aa3c7;--cy:#9adaff;--rule:#2a3160}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+main{max-width:min(960px,100%);margin:0 auto;padding:24px clamp(14px,4vw,32px) 80px}
+h1{font-size:clamp(24px,5vw,34px);margin:8px 0 4px}h2{font-size:21px;margin:40px 0 12px;color:var(--cy);border-bottom:1px solid var(--rule);padding-bottom:6px}
+.sub{color:var(--dim);margin:0}img{max-width:100%;height:auto}
+</style></head><body>
+<!-- 공유 머리줄: github.io 에서만 보인다. 그대로 둔다 -->
+<style>.wd-bar{position:sticky;top:0;z-index:50;display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:8px clamp(10px,3vw,20px);background:rgba(11,13,30,.86);backdrop-filter:blur(6px);border-bottom:1px solid rgba(154,218,255,.18)}.wd-bar button{font:600 14px -apple-system,"Apple SD Gothic Neo",sans-serif;color:#0b0d1e;background:#9adaff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer}.wd-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:8px 14px;border-radius:8px;font:14px sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}.wd-toast.on{opacity:1}</style>
+<div class="wd-bar"><button type="button" id="wd-share">공유</button></div><div class="wd-toast" id="wd-toast">주소를 복사했습니다</div>
+<script>(function(){if(!/github\.io$/.test(location.hostname)){var x=document.querySelector('.wd-bar');if(x)x.style.display='none';return}var b=document.getElementById('wd-share'),t=document.getElementById('wd-toast');var c=document.querySelector('link[rel=canonical]');var u=c?c.href:location.href;function done(){t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1600)}b.onclick=function(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,fb)}else fb();function fb(){var a=document.createElement('textarea');a.value=u;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}}})();</script>
+<main>
+<h1>제목</h1>
+</main></body></html>
